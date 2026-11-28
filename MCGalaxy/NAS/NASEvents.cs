@@ -170,23 +170,28 @@ namespace MCGalaxy
             if (name.CaselessEq("time") && message.SplitSpaces()[0].CaselessEq("set"))
             {
                 p.cancelcommand = true;
-                if (message.SplitSpaces().Length > 1)
+                if (p.Rank < LevelPermission.Operator)
+                    p.Message("Only {0}&S+ may set current time.", Group.GetColoredName(LevelPermission.Operator));
+                else
                 {
-                    int time = 0;
-                    string setTime = message.SplitSpaces()[1];
-                    if (setTime.CaselessEq("sunrise"))
-                        time = 8 * NASTimeCycle.hourMinutes;
-                    else if (setTime.CaselessEq("day"))
-                        time = 7 * NASTimeCycle.hourMinutes;
-                    else if (setTime.CaselessEq("sunset"))
-                        time = 19 * NASTimeCycle.hourMinutes;
-                    else if (setTime.CaselessEq("night"))
-                        time = 20 * NASTimeCycle.hourMinutes;
-                    else if (setTime.CaselessEq("midnight"))
-                        time = 0;
-                    else if (!CommandParser.GetInt(p, setTime, "Amount", ref time, 0))
-                        return;
-                    NASTimeCycle.cycleCurrentTime = time % NASTimeCycle.cycleMaxTime;
+                    if (message.SplitSpaces().Length > 1)
+                    {
+                        int time = 0;
+                        string setTime = message.SplitSpaces()[1];
+                        if (setTime.CaselessEq("sunrise"))
+                            time = 8 * NASTimeCycle.hourMinutes;
+                        else if (setTime.CaselessEq("day"))
+                            time = 7 * NASTimeCycle.hourMinutes;
+                        else if (setTime.CaselessEq("sunset"))
+                            time = 19 * NASTimeCycle.hourMinutes;
+                        else if (setTime.CaselessEq("night"))
+                            time = 20 * NASTimeCycle.hourMinutes;
+                        else if (setTime.CaselessEq("midnight"))
+                            time = 0;
+                        else if (!CommandParser.GetInt(p, setTime, "Amount", ref time, 0))
+                            return;
+                        NASTimeCycle.cycleCurrentTime = time % NASTimeCycle.cycleMaxTime;
+                    }
                 }
             }
             if (name.CaselessEq("goto") && p.Rank < LevelPermission.Operator && data.Context != CommandContext.SendCmd)

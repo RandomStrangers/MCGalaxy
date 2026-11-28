@@ -53,7 +53,7 @@ namespace MCGalaxy
                         amountChanged = bs.amount,
                         showToNormalChat = drop.blockStacks.Count != 1 && !overrideBool || showToNormalChat
                     };
-                    SchedulerTask taskDisplayHeldBlock = Server.MainScheduler.QueueOnce(DisplayHeldBlockTask, info, TimeSpan.FromMilliseconds(i * 125));
+                    SchedulerTask taskDisplayHeldBlock = NAS.NASMainScheduler.QueueOnce(DisplayHeldBlockTask, info, TimeSpan.FromMilliseconds(i * 125));
                 }
             }
             NASDrop leftovers = null;

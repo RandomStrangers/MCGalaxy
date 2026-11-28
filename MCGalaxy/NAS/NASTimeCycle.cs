@@ -31,7 +31,7 @@ namespace MCGalaxy
             if (!File.Exists(TimeFilePath))
                 File.Create(TimeFilePath).Dispose();
             using StreamWriter sw = new(TimeFilePath);
-            using JsonWriter writer = new JsonTextWriter(sw);
+            using JsonTextWriter writer = new(sw);
             serializer.Serialize(writer, cyc);
         }
         public static void Setup()
@@ -43,7 +43,7 @@ namespace MCGalaxy
             {
                 File.Create(TimeFilePath).Dispose();
                 using StreamWriter sw = new(TimeFilePath);
-                using JsonWriter writer = new JsonTextWriter(sw);
+                using JsonTextWriter writer = new(sw);
                 serializer.Serialize(writer, cyc);
             }
             NASTimeCycle ntc = JsonConvert.DeserializeObject<NASTimeCycle>(FileIO.TryReadAllText(TimeFilePath));

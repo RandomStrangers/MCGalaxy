@@ -10,6 +10,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
+using System.Threading.Tasks;
 namespace MCGalaxy
 {
     public abstract class NASCommand : Command
@@ -660,7 +661,7 @@ namespace MCGalaxy
             NASDamageSource.Drowning => "@p &rdrowned.",
             NASDamageSource.None => "@p &adied from unknown causes.",
             NASDamageSource.Murder => "@p &8" + p.Pronouns.PastVerb + "&8 murdered by &S@s",
-            NASDamageSource.Mob => "@p &8" + p.Pronouns.PastVerb + "&8 killed by a mob", //Default for now, will change later.
+            NASDamageSource.Mob => "@p &8" + p.Pronouns.PastVerb + "&8 killed by a mob",
             _ => Enum.GetName(typeof(NASDamageSource), source).ToLower(),
         };
         public override bool TakeDamage(float damage, NASDamageSource source, string customDeathReason = "")
@@ -702,14 +703,18 @@ namespace MCGalaxy
                     customDeathReason = DeathReason(source, p);
                 if (source == NASDamageSource.Entity)
                 {
-                    GetPlayer(lastAttackedPlayer).kills++;
-                    GetPlayer(lastAttackedPlayer).GiveLevels(levels / 2);
+                    NASPlayer lastattackedPlayer = GetPlayer(lastAttackedPlayer);
+                    if (lastattackedPlayer != null)
+                    {
+                        lastattackedPlayer.kills++;
+                        lastattackedPlayer.GiveLevels(levels / 2);
+                    }
                     levels -= levels / 2;
                 }
                 Die(customDeathReason);
                 return true;
             }
-            SchedulerTask taskDisplayRed = Server.MainScheduler.QueueOnce(FinishTakeDamage, this, TimeSpan.FromMilliseconds(100));
+            SchedulerTask taskDisplayRed = NAS.NASMainScheduler.QueueOnce(FinishTakeDamage, this, TimeSpan.FromMilliseconds(100));
             return false;
         }
         public static void FinishTakeDamage(SchedulerTask task) => (task.State as NASPlayer).DisplayHealth();

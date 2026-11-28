@@ -792,7 +792,7 @@ namespace MCGalaxy
                                                                                                                                                    np = np,
                                                                                                                                                    healthRestored = healthRestored
                                                                                                                                                };
-                                                                                                                                               taskChew = Server.MainScheduler.QueueOnce(CanEatAgainCallback, eatInfo, TimeSpan.FromSeconds(chewSeconds));
+                                                                                                                                               taskChew = NAS.NASMainScheduler.QueueOnce(CanEatAgainCallback, eatInfo, TimeSpan.FromSeconds(chewSeconds));
                                                                                                                                                np.Message("*munch*");
                                                                                                                                                np.p.Level.BlockDB.Cache.Add(np.p, x, y, z, 1 << 0, set[index], 0);
                                                                                                                                                if (index == set.Length - 1)

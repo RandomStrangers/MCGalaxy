@@ -1,11 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.IO;
-using MCGalaxy.Bots;
+﻿using MCGalaxy.Bots;
+using MCGalaxy.Events.LevelEvents;
 using MCGalaxy.Events.PlayerEvents;
 using MCGalaxy.Maths;
 using MCGalaxy.Network;
 using MCGalaxy.Tasks;
+using System;
+using System.Collections.Generic;
+using System.IO;
 namespace MCGalaxy
 {
     public class NASMob
@@ -412,18 +413,25 @@ namespace MCGalaxy
             BotInstruction.Instructions.Add(NAShostile);
             BotInstruction.Instructions.Add(NASroam);
             OnPlayerClickEvent.Register(HandleBlockClicked, Priority.Low);
-            Server.MainScheduler.QueueRepeat(HandleMobSpawning, null, TimeSpan.FromSeconds(1));
+            NAS.NASMainScheduler.QueueRepeat(HandleMobSpawning, null, TimeSpan.FromSeconds(1));
             AddAi("NASHostile", new string[] { "", "NASHostile", "NASHostile" });
             AddAi("NASRoam", new string[] { "", "NASRoam", "NASRoam" });
             mobHealth.Clear();
+            OnLevelUnloadEvent.Register(OnLevelUnload, Priority.Low);
+        }
+        public static void OnLevelUnload(Level lvl, ref bool _)
+        {
+            foreach (PlayerBot bot in GetMobsInLevel(lvl))
+                PlayerBot.Remove(bot);
         }
         public static void TakeDown()
         {
             OnPlayerClickEvent.Unregister(HandleBlockClicked);
-            Server.MainScheduler.Cancel(mobSpawningTask);
+            NAS.NASMainScheduler.Cancel(mobSpawningTask);
             mobHealth.Clear();
             BotInstruction.Instructions.Remove(NAShostile);
             BotInstruction.Instructions.Remove(NASroam);
+            OnLevelUnloadEvent.Unregister(OnLevelUnload);
         }
         public static string CalculateCardinal(PlayerBot bot) => Orientation.PackedToDegrees(bot.Rot.RotY) switch
         {

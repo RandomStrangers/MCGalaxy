@@ -167,7 +167,7 @@ namespace MCGalaxy
             info.B = color.B;
             info.A = A;
             info.ID = np.craftingAreaID++;
-            SchedulerTask showAreaTask = Server.MainScheduler.QueueRepeat(ShowAreaTask, info, TimeSpan.Zero);
+            SchedulerTask showAreaTask = NAS.NASMainScheduler.QueueRepeat(ShowAreaTask, info, TimeSpan.Zero);
         }
         public static void ShowAreaTask(SchedulerTask task)
         {

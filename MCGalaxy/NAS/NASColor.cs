@@ -42,8 +42,8 @@ namespace MCGalaxy
             SetupDescs(index++, colorImage, ref mediumHealthColors);
             SetupDescs(index++, colorImage, ref lowHealthColors);
             SetupDescs(index++, colorImage, ref direHealthColors);
-            task = Server.MainScheduler.QueueRepeat(Update, null, TimeSpan.FromMilliseconds(100));
-            GoldTask = Server.MainScheduler.QueueRepeat(GoldCallback, null, TimeSpan.FromMilliseconds(100));
+            task = NAS.NASMainScheduler.QueueRepeat(Update, null, TimeSpan.FromMilliseconds(100));
+            GoldTask = NAS.NASMainScheduler.QueueRepeat(GoldCallback, null, TimeSpan.FromMilliseconds(100));
             return true;
         }
         public static void SetupDescs(int yOffset, Bitmap2D colorImage, ref ColorDesc[] colorDescs)
@@ -62,9 +62,9 @@ namespace MCGalaxy
         public static void TakeDown()
         {
             if (task != null)
-                Server.MainScheduler.Cancel(task);
+                NAS.NASMainScheduler.Cancel(task);
             if (GoldTask != null)
-                Server.MainScheduler.Cancel(GoldTask);
+                NAS.NASMainScheduler.Cancel(GoldTask);
         }
         public static void Update(SchedulerTask task)
         {

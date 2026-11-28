@@ -1,6 +1,6 @@
 using MCGalaxy.Commands;
 using MCGalaxy.Network;
-using Newtonsoft.Json;
+using MCGalaxy.Tasks;
 using System;
 using System.IO;
 using System.Net;
@@ -98,6 +98,7 @@ namespace MCGalaxy
     }
     public partial class NAS
     {
+        public static Scheduler NASMainScheduler = new("NASMain");
         public static void ForceSave()
         {
             Level[] levels = LevelInfo.Loaded?.Items;
